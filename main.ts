@@ -144,8 +144,9 @@ function drawShreddedCushion(): void {
 
   // claw marks: individual diagonal tear lines across the cushion
   const clawMarks = [
-    [640, 430, 700, 470], [660, 450, 725, 495], [740, 440, 805, 485],
-    [780, 465, 850, 510], [685, 505, 760, 545], [820, 490, 885, 535],
+    [620, 415, 690, 465], [640, 430, 700, 470], [660, 450, 725, 495], [740, 440, 805, 485],
+    [780, 465, 850, 510], [820, 490, 885, 535], [685, 505, 760, 545], [800, 505, 870, 545],
+    [860, 430, 925, 480],
   ];
   for (const [x0, y0, x1, y1] of clawMarks) {
     line(x0, y0, x1, y1, ...C.claw, 3);
@@ -176,6 +177,9 @@ function drawStuffing(): void {
     [750, 378, 20, -0.4], [785, 385, 24, -0.2], [815, 395, 19, 0.1],
     [640, 430, 15, 0.5], [580, 490, 17, 0.9], [520, 540, 14, 1.1],
     [460, 590, 16, 1.2], [500, 460, 13, 0.7], [860, 430, 15, 0.4],
+    // a drifting trail of stuffing from the torn cushion toward the cat
+    [620, 450, 16, 0.7], [560, 500, 18, 0.9], [510, 550, 16, 1.0], [470, 600, 14, 1.1],
+    [890, 410, 17, 0.3],
   ];
   for (const [cx, cy, s, a] of puffs) drawStuffingTuft(cx, cy, s, a);
 }
@@ -184,66 +188,68 @@ function drawCat(): void {
   const cx = 300, cy = 700; // sitting cat, floor, left of sofa
 
   // tail curled around right side of body
-  ellipse(cx + 125, cy - 10, 26, 70, ...C.catDark, 255);
-  ellipse(cx + 140, cy - 30, 18, 40, ...C.cat, 255);
+  ellipse(cx + 135, cy - 10, 30, 80, ...C.catDark, 255);
+  ellipse(cx + 155, cy - 35, 22, 50, ...C.cat, 255);
 
   // body (sitting)
-  ellipse(cx, cy - 20, 95, 110, ...C.cat, 255);
-  ellipse(cx - 25, cy - 35, 40, 50, ...C.catDark, 120); // stripe on back
+  ellipse(cx, cy - 15, 110, 125, ...C.cat, 255);
+  ellipse(cx - 30, cy - 40, 46, 58, ...C.catDark, 120); // stripe on back
 
   // head
-  circle(cx, cy - 150, 72, ...C.cat, 255);
+  circle(cx, cy - 155, 84, ...C.cat, 255);
   // ears
-  ellipse(cx - 44, cy - 210, 24, 44, ...C.cat, 255);
-  ellipse(cx + 44, cy - 210, 24, 44, ...C.cat, 255);
-  ellipse(cx - 44, cy - 205, 12, 26, ...C.catDark, 200); // ear inner
-  ellipse(cx + 44, cy - 205, 12, 26, ...C.catDark, 200);
+  ellipse(cx - 52, cy - 215, 28, 50, ...C.cat, 255);
+  ellipse(cx + 52, cy - 215, 28, 50, ...C.cat, 255);
+  ellipse(cx - 52, cy - 210, 14, 30, ...C.catDark, 200); // ear inner
+  ellipse(cx + 52, cy - 210, 14, 30, ...C.catDark, 200);
   // head shading/stripe
-  ellipse(cx - 20, cy - 165, 30, 45, ...C.catDark, 110);
+  ellipse(cx - 25, cy - 175, 36, 52, ...C.catDark, 110);
 
   // muzzle
-  ellipse(cx, cy - 120, 34, 24, ...C.catMuzzle, 255);
+  ellipse(cx, cy - 125, 40, 28, ...C.catMuzzle, 255);
   // nose
-  rect(cx - 6, cy - 132, 12, 9, ...C.nose, 255);
+  rect(cx - 6, cy - 136, 12, 9, ...C.nose, 255);
   // mouth: small innocent smile
-  line(cx - 6, cy - 122, cx, cy - 118, 90, 70, 55, 2);
-  line(cx, cy - 118, cx + 6, cy - 122, 90, 70, 55, 2);
+  line(cx - 8, cy - 128, cx, cy - 124, 90, 70, 55, 2);
+  line(cx, cy - 124, cx + 8, cy - 128, 90, 70, 55, 2);
 
   // EYES - innocent: big round eyes, pupils looking UP (not at the sofa)
   // left eye
-  ellipse(cx - 30, cy - 158, 20, 16, 255, 255, 255, 255);
-  circle(cx - 34, cy - 166, 5, 40, 40, 40, 255); // pupil looking up-left
-  circle(cx - 34, cy - 166, 2, 255, 255, 255, 255); // catchlight
+  ellipse(cx - 34, cy - 168, 24, 18, 255, 255, 255, 255);
+  circle(cx - 38, cy - 174, 6, 40, 40, 40, 255); // pupil looking up-left
+  circle(cx - 38, cy - 174, 2, 255, 255, 255, 255); // catchlight
   // right eye
-  ellipse(cx + 30, cy - 158, 20, 16, 255, 255, 255, 255);
-  circle(cx + 26, cy - 166, 5, 40, 40, 40, 255); // pupil looking up-left
-  circle(cx + 26, cy - 166, 2, 255, 255, 255, 255); // catchlight
+  ellipse(cx + 34, cy - 168, 24, 18, 255, 255, 255, 255);
+  circle(cx + 30, cy - 174, 6, 40, 40, 40, 255); // pupil looking up-left
+  circle(cx + 30, cy - 174, 2, 255, 255, 255, 255); // catchlight
   // eye outlines
-  ellipse(cx - 30, cy - 158, 20, 16, 60, 45, 35, 0); // no-op placeholder kept for structure
+  ellipse(cx - 34, cy - 168, 24, 18, 60, 45, 35, 0); // no-op placeholder kept for structure
 
   // whiskers
-  const whiskerY = [cy - 128, cy - 124, cy - 120];
+  const whiskerY = [cy - 132, cy - 128, cy - 124];
   for (const yy of whiskerY) {
-    line(cx - 34, yy, cx - 60, yy - 2, 60, 45, 35, 1);
-    line(cx + 34, yy, cx + 60, yy - 2, 60, 45, 35, 1);
+    line(cx - 40, yy, cx - 75, yy - 2, 60, 45, 35, 1);
+    line(cx + 40, yy, cx + 75, yy - 2, 60, 45, 35, 1);
   }
 
   // front paws neatly tucked (innocent posture)
-  ellipse(cx - 30, cy + 70, 22, 18, ...C.cat, 255);
-  ellipse(cx + 28, cy + 70, 22, 18, ...C.cat, 255);
-  ellipse(cx - 30, cy + 70, 22, 18, ...C.catDark, 70);
-  ellipse(cx + 28, cy + 70, 22, 18, ...C.catDark, 70);
+  ellipse(cx - 34, cy + 90, 26, 20, ...C.cat, 255);
+  ellipse(cx + 32, cy + 90, 26, 20, ...C.cat, 255);
+  ellipse(cx - 34, cy + 90, 26, 20, ...C.catDark, 70);
+  ellipse(cx + 32, cy + 90, 26, 20, ...C.catDark, 70);
 
   // a few tabby stripes on the body/head
-  ellipse(cx - 40, cy - 30, 14, 40, ...C.catDark, 100);
-  ellipse(cx + 35, cy - 25, 14, 38, ...C.catDark, 100);
+  ellipse(cx - 45, cy - 35, 16, 46, ...C.catDark, 100);
+  ellipse(cx + 40, cy - 30, 16, 44, ...C.catDark, 100);
 }
 
 function drawFurTufts(): void {
   // drifting cat fur tufts between cat and sofa (evidence the cat was there)
   const tufts = [
     [420, 640, 13], [450, 600, 15], [480, 560, 12], [510, 520, 14],
-    [390, 690, 12], [420, 650, 14], [260, 720, 11], [340, 740, 12],
+    [490, 620, 14], [510, 580, 13], [500, 660, 15], [525, 620, 12],
+    [390, 690, 12], [420, 650, 14], [470, 690, 13], [505, 730, 14],
+    [260, 720, 11], [340, 740, 12],
   ];
   for (const [cx, cy, s] of tufts) drawStuffingTuft(cx, cy, s, 0.3);
 }
